@@ -243,16 +243,20 @@ if predict_clicked:
     st.session_state.last_input = inputs
     st.session_state.explain_result = None
     try:
-        response = requests.post(f"{API_URL}/predict", json=inputs, timeout=10)
+        with st.spinner("Contacting backend... (may take up to a minute if it's waking up from sleep)"):
+            response = requests.post(f"{API_URL}/predict", json=inputs, timeout=60)
         response.raise_for_status()
         st.session_state.predict_result = response.json()
     except requests.exceptions.ConnectionError:
         st.error("❌ Unable to connect to the FastAPI backend. Is it running on port 8000?")
         st.session_state.predict_result = None
+    except requests.exceptions.Timeout:
+        st.error("⏱ The backend took too long to respond. It may still be waking up — please try again in a few seconds.")
+        st.session_state.predict_result = None
     except requests.exceptions.RequestException as e:
         st.error(f"❌ API Error: {e}")
         st.session_state.predict_result = None
-
+        
 if st.session_state.predict_result:
     result = st.session_state.predict_result
     render_metric_cards(result)
@@ -264,7 +268,7 @@ if st.session_state.predict_result:
 
     if explain_clicked:
         try:
-            response = requests.post(f"{API_URL}/explain", json=st.session_state.last_input, timeout=30)
+            response = requests.post(f"{API_URL}/explain", json=st.session_state.last_input, timeout=90)
             response.raise_for_status()
             st.session_state.explain_result = response.json()
         except requests.exceptions.ConnectionError:
