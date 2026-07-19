@@ -15,6 +15,8 @@ import base64
 import io
 from datetime import datetime
 
+
+import os
 import requests
 import streamlit as st
 from reportlab.lib import colors
@@ -43,7 +45,10 @@ st.set_page_config(
     layout="wide",
 )
 
-with open("style.css") as f:
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+CSS_PATH = os.path.join(CURRENT_DIR, "style.css")
+
+with open(CSS_PATH) as f:
     st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
 # Session state -- needed to persist results across Streamlit reruns
