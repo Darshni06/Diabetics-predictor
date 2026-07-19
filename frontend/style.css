@@ -1,0 +1,191 @@
+/* ==========================================================
+   Diabetes Risk Dashboard -- Dark Healthcare theme
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+.stApp {
+    background-color: #0F172A;
+    color: #E2E8F0;
+}
+
+section[data-testid="stSidebar"] {
+    background-color: #1E293B;
+    border-right: 1px solid #334155;
+}
+
+.app-header {
+    background: linear-gradient(135deg, #2563EB 0%, #0EA5A4 100%);
+    padding: 28px 32px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    color: white;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.app-header-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: white;
+}
+
+.app-header-subtitle {
+    font-size: 15px;
+    font-weight: 400;
+    opacity: 0.92;
+    color: white;
+}
+
+.risk-banner {
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.risk-low {
+    background-color: #14532D;
+    color: #86EFAC;
+    border: 1px solid #22C55E;
+}
+
+.risk-moderate {
+    background-color: #713F12;
+    color: #FDE68A;
+    border: 1px solid #EAB308;
+}
+
+.risk-high {
+    background-color: #7F1D1D;
+    color: #FCA5A5;
+    border: 1px solid #EF4444;
+}
+
+.metric-card {
+    background: #1E293B;
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid #334155;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.metric-label {
+    font-size: 13px;
+    color: #94A3B8;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.metric-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #F1F5F9;
+}
+
+div[data-testid="metric-container"] {
+    background: #1E293B;
+    border-radius: 18px;
+    padding: 18px;
+    border: 1px solid #334155;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.feature-row {
+    background: #1E293B;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-left: 5px solid #334155;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    color: #E2E8F0;
+}
+
+.feature-up {
+    border-left-color: #EF4444;
+}
+
+.feature-down {
+    border-left-color: #3B82F6;
+}
+
+.feature-impact {
+    font-weight: 600;
+    margin-left: 6px;
+    color: #F1F5F9;
+}
+
+.feature-direction {
+    float: right;
+    font-size: 13px;
+    color: #94A3B8;
+}
+
+.recommendation-item {
+    background: #0C2D48;
+    border: 1px solid #1E4E79;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    color: #BAE6FD;
+    font-size: 14px;
+}
+
+.disclaimer-box {
+    background: #422006;
+    border: 1px solid #92400E;
+    border-radius: 12px;
+    padding: 16px 18px;
+    color: #FDE68A;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.stButton>button {
+    background-color: #2563EB;
+    color: white;
+    border-radius: 12px;
+    border: none;
+    height: 48px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.stButton>button:hover {
+    background-color: #1D4ED8;
+}
+
+.stDownloadButton>button {
+    background-color: #0EA5A4;
+    color: white;
+    border-radius: 12px;
+    border: none;
+    height: 48px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.stDownloadButton>button:hover {
+    background-color: #0B8685;
+}
+
+.stProgress > div > div > div {
+    background-color: #3B82F6;
+}
+
+hr {
+    margin-top: 18px;
+    margin-bottom: 18px;
+    border-color: #334155;
+}

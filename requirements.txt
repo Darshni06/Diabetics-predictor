@@ -1,0 +1,18 @@
+# Backend (FastAPI)
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.9.2
+
+# ML / Explainability (shared by backend + notebook)
+scikit-learn==1.6.1
+xgboost==2.1.1
+shap==0.46.0
+joblib==1.4.2
+pandas==2.2.2
+numpy==1.26.4
+matplotlib==3.9.2
+
+# Frontend (Streamlit)
+streamlit==1.38.0
+requests==2.32.3
+reportlab==4.2.5
