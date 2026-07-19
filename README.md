@@ -1,14 +1,38 @@
 # 🩺 Diabetes Risk Prediction System
 
+[![Python](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-FF4B4B.svg)](https://streamlit.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 An end-to-end Machine Learning application that predicts diabetes risk from
-patient health metrics, explains *why* the model made that prediction using
+patient health metrics, explains **why** the model made that prediction using
 SHAP, and presents everything through a healthcare-style dashboard with a
 downloadable PDF report.
 
-Built as a complete portfolio project covering the full ML lifecycle: data
-cleaning, EDA, feature engineering, model comparison, hyperparameter tuning,
-evaluation, explainability, and deployment as a real backend + frontend
-application.
+🔗 **Live App:** [diabetes-predictor-practice.streamlit.app/](https://diabetes-predictor-practice.streamlit.app/)
+🔗 **API Docs:** [diabetics-predictor-gsf4.onrender.com/docs](https://diabetics-predictor-gsf4.onrender.com/docs)
+
+---
+
+## 📋 Table of Contents
+
+- [Overview](#-project-overview)
+- [Problem Statement](#-problem-statement)
+- [Dataset](#-dataset)
+- [ML Workflow](#-ml-workflow)
+- [Model Comparison](#-model-comparison)
+- [Evaluation Metrics](#-evaluation-metrics-final-model--random-forest)
+- [SHAP Explainability](#-shap-explainability)
+- [Architecture](#️-architecture)
+- [Tech Stack](#️-tech-stack)
+- [Project Structure](#-project-structure)
+- [Installation](#️-installation)
+- [Usage](#️-usage)
+- [Screenshots](#-screenshots)
+- [Deployment](#-deployment)
+- [Future Scope](#-future-scope)
+- [Disclaimer](#️-disclaimer)
 
 ---
 
@@ -18,7 +42,7 @@ Diabetes is a growing global health concern, and early risk screening can
 help people seek medical attention sooner. This project trains and compares
 several classification models on the Pima Indians Diabetes Dataset, selects
 the best-performing model, and serves it through a FastAPI backend and a
-Streamlit frontend — with SHAP explainability baked into every prediction so
+Streamlit frontend — with SHAP explainability built into every prediction so
 the result is never a black box.
 
 ## ❓ Problem Statement
@@ -35,13 +59,13 @@ single probability number.
 - Features: `Pregnancies`, `Glucose`, `BloodPressure`, `SkinThickness`,
   `Insulin`, `BMI`, `DiabetesPedigreeFunction`, `Age`
 - Several features use `0` as a placeholder for missing data (e.g. Glucose,
-  BloodPressure, BMI), which is handled explicitly during cleaning.
+  BloodPressure, BMI), handled explicitly during cleaning.
 
 ## 🔄 ML Workflow
 
 1. **Data Quality Check** — inspect distributions, missing/zero values, class balance.
 2. **Train/Test Split first** — done *before* any imputation to avoid data leakage.
-3. **Data Cleaning** — zero-value placeholders replaced with the **training-set median only** (medians saved for reuse at inference time — the test set and any future data always reuse the train-derived median, never their own).
+3. **Data Cleaning** — zero-value placeholders replaced with the **training-set median only** (medians saved for reuse at inference time — test data and future data always reuse the train-derived median, never their own).
 4. **Feature Scaling** — `StandardScaler`, fit on training data only.
 5. **Model Comparison** — Logistic Regression, KNN, SVM, Decision Tree, Random Forest, XGBoost.
 6. **Hyperparameter Tuning** — `GridSearchCV` per model.
@@ -63,48 +87,59 @@ single probability number.
 **Random Forest** was selected as the deployed model based on the highest F1 score.
 
 ## 📈 Evaluation Metrics (Final Model — Random Forest)
-precision    recall  f1-score   support
 
-       0       0.80      0.86      0.83       100
-       1       0.70      0.59      0.64        54
+```
+              precision    recall  f1-score   support
 
-accuracy                           0.77       154
-## 📉 ROC Curve
+           0       0.80      0.86      0.83       100
+           1       0.70      0.59      0.64        54
 
-**ROC-AUC Score: 0.8578** — see `notebook/` for the full ROC curve plot and confusion matrix.
+    accuracy                           0.77       154
+```
+
+**ROC-AUC Score: 0.8578**
 
 ## 🧠 SHAP Explainability
 
 Every prediction includes:
-- **Top contributing features** (per-patient, ranked by absolute SHAP impact)
+- **Top contributing features** — per-patient, ranked by absolute SHAP impact
 - **SHAP waterfall plot** — visualizes exactly how each feature pushed the prediction up or down from the baseline
 - **Global feature importance** — model-level ranking, independent of any single patient
+- **SHAP-driven recommendations** — plain-language, educational suggestions based on which features increased risk
 
 ## 🏗️ Architecture
-┌─────────────────┐        HTTP/JSON        ┌──────────────────┐
-│  Streamlit UI     │  ────────────────────▶  │   FastAPI Backend │
-│  (frontend/)       │  ◀────────────────────  │   (backend/)       │
-└─────────────────┘                          └──────────────────┘
-│
-▼
-model / scaler / medians /
-SHAP explainer (.pkl files)
-- `/predict` — lightweight endpoint: prediction, probability, top-5 SHAP features.
-- `/explain` — heavier endpoint: adds SHAP waterfall plot (generated in-memory, never written to disk), global feature importance, and recommendations.
+
+```
+┌──────────────────┐        HTTPS/JSON        ┌──────────────────┐
+│   Streamlit UI     │  ──────────────────────▶  │   FastAPI Backend  │
+│  (Streamlit Cloud)  │  ◀──────────────────────  │      (Render)        │
+└──────────────────┘                            └──────────────────┘
+                                                        │
+                                                        ▼
+                                          model / scaler / medians /
+                                          SHAP explainer (.pkl artifacts)
+```
+
+- **`/predict`** — lightweight endpoint: prediction, probability, top-5 SHAP features.
+- **`/explain`** — heavier endpoint: adds a SHAP waterfall plot (generated in-memory, never written to disk), global feature importance, and recommendations. Called only when the user opens the detailed explanation view.
 
 ## 🛠️ Tech Stack
 
 - **Backend:** FastAPI, Pydantic, Uvicorn
 - **ML:** scikit-learn, XGBoost, SHAP, joblib, pandas, NumPy
-- **Frontend:** Streamlit, custom CSS
-- **Reporting:** ReportLab (PDF generation)
-- **Explainability:** SHAP TreeExplainer + waterfall plots
+- **Frontend:** Streamlit, custom CSS (dark healthcare theme)
+- **Reporting:** ReportLab (in-memory PDF generation)
+- **Hosting:** Render (backend), Streamlit Community Cloud (frontend)
 
 ## 📁 Project Structure
+
+```
 Diabetes-Risk-Prediction/
 ├── backend/
 │   ├── app.py                     # FastAPI app (predict + explain endpoints)
 │   ├── recommendations.py         # SHAP-driven recommendation engine
+│   ├── requirements.txt           # Backend-only dependencies
+│   ├── runtime.txt                # Pinned Python version (Render)
 │   ├── diabetes_best_model.pkl
 │   ├── scaler.pkl
 │   ├── feature_columns.pkl
@@ -113,13 +148,17 @@ Diabetes-Risk-Prediction/
 │   └── shap_explainer.pkl
 ├── frontend/
 │   ├── streamlit_app.py           # Healthcare dashboard UI
-│   └── style.css                  # Custom dashboard styling
+│   ├── style.css                  # Custom dashboard styling
+│   ├── requirements.txt           # Frontend-only dependencies
+│   └── .python-version            # Pinned Python version (Streamlit Cloud)
 ├── notebook/
 │   └── v2_model_to_predict_diabetes_final.ipynb
 ├── screenshots/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+```
+
 ## ⚙️ Installation
 
 ```bash
@@ -152,13 +191,14 @@ _Add screenshots of the dashboard, prediction result, and waterfall plot to `scr
 
 ## 🚀 Deployment
 
-- **Backend:** deployable to Render / Railway / Fly.io as a FastAPI service (`uvicorn app:app --host 0.0.0.0 --port $PORT`).
-- **Frontend:** deployable to Streamlit Community Cloud, pointing `API_URL` to the deployed backend URL.
-- All `.pkl` artifacts must ship alongside `backend/app.py` — they are the trained pipeline, not regenerated at runtime.
+- **Backend:** deployed on [Render](https://render.com) as a FastAPI web service (`uvicorn app:app --host 0.0.0.0 --port $PORT`), with Python pinned via `runtime.txt` to avoid wheel-build failures on newer Python images.
+- **Frontend:** deployed on [Streamlit Community Cloud](https://share.streamlit.io), pointing `API_URL` (via `st.secrets`) to the deployed backend URL. Uses its own lightweight `frontend/requirements.txt` so it never installs backend-only ML packages.
+- All `.pkl` artifacts ship alongside `backend/app.py` — they are the trained pipeline, not regenerated at runtime.
 
 ## 🔮 Future Scope
 
 - Generalize the training notebook into a parameterized pipeline reusable across other structured medical datasets.
+- Combine the scaler and model into a single `sklearn.Pipeline` object for cleaner serialization.
 - Add authentication and patient history storage for longitudinal tracking.
 - Expand explainability with SHAP force plots and dependence plots.
 - Add automated model retraining/monitoring for drift detection.
